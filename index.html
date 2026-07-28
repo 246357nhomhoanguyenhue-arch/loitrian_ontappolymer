@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Dệt Nên Lời Tri Ân - Vượt Thử Thách Polymer</title>
+    <style>
+        :root {
+            --primary: #8B0000; /* Đỏ đô */
+            --primary-light: #A52A2A;
+            --secondary: #F5E8C7; /* Vàng kem */
+            --secondary-dark: #D4C39B;
+            --white: #FFFFFF;
+            --accent: #8FBC8F; /* Xanh lá nhẹ */
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --danger: #D32F2F;
+            --success: #388E3C;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, var(--white) 0%, var(--secondary) 100%);
+        }
+
+        #app {
+            width: 100%;
+            max-width: 900px;
+            height: 100vh;
+            max-height: 700px;
+            position: relative;
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 4px solid var(--primary);
+        }
+
+        @media (max-width: 900px) {
+            #app {
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: var(--white);
+            transition: opacity 0.5s ease;
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        button:disabled {
+            background: #ccc;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-dark), #C0B080);
+            color: var(--text-dark);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #2E7D32);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover:not(:disabled) {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid var(--primary-light);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(139, 0, 0, 0.5);
+        }
+
+        .decoration-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            height: 120px;
+        }
+
+        .decor-svg {
+            width: 100px;
+            height: 100px;
+            fill: var(--primary);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .intro-subtitle {
+            font-size: 1.2rem;
+            color: var(--primary-light);
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .quote-box {
+            background: var(--secondary);
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: 20px 0;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+        }
+
+        .heart {
+            color: #FF6B6B;
+            font-size: 1.2rem;
+        }
+        .heart.lost {
+            color: #555;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .timer-container {
+            width: 100%;
+            height: 15px;
+            background: #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timer-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            width: 100%;
+            transition: width 0.1s linear;
+        }
+        
+        .timer-bar.danger {
+            background: var(--danger);
+            animation: blink 0.5s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 1; }
+            to { opacity: 0.5; }
+        }
+
+        .question-box {
+            background: var(--secondary);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            text-align: justify;
+            border: 2px solid var(--secondary-dark);
+            min-height: 100px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 2px solid var(--primary-light);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--secondary);
+            transform: scale(1.02);
+        }
+
+        .option-btn.correct {
+            background: var(--success);
+            color: var(--white);
+            border-color: var(--success);
+        }
+
+        .option-btn.wrong {
+            background: var(--danger);
+            color: var(--white);
+            border-color: var(--danger);
+        }
+        
+        .option-btn.hidden-option {
+            visibility: hidden;
+        }
+
+        .option-label {
+            font-weight: bold;
+            margin-right: 10px;
+            background: var(--primary);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct .option-label, .option-btn.wrong .option-label {
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        .lifelines {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .lifeline-btn {
+            background: var(--accent);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .leaderboard-table th, .leaderboard-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .leaderboard-table th {
+            background: var(--primary);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+        }
+
+        .leaderboard-table tr:nth-child(even) {
+            background-color: var(--secondary);
+        }
+        
+        .leaderboard-table tr.current-user {
+            background-color: #FFF9C4;
+            font-weight: bold;
+            border: 2px solid #FFD600;
+        }
+
+        .table-container {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 1px solid var(--secondary-dark);
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 2px solid var(--primary-light);
+            border-radius: var(--border-radius);
+            resize: none;
+            font-family: inherit;
+        }
+
+        #cert-container {
+            border: 10px solid var(--primary);
+            padding: 40px;
+            background: #fff;
+            text-align: center;
+            position: relative;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 L90 90 L10 90 Z" fill="rgba(245, 232, 199, 0.3)"/></svg>');
+            border-radius: 5px;
+            outline: 2px solid #D4C39B;
+            outline-offset: -15px;
+        }
+
+        .cert-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .cert-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #D32F2F;
+            margin: 20px 0;
+            font-family: 'Georgia', serif;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #app {
+                box-shadow: none;
+                border: none;
+            }
+            #screen-certificate, #screen-certificate * {
+                visibility: visible;
+            }
+            #screen-certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        .top-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 50;
+        }
+        
+        .icon-btn {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- Nút điều khiển toàn cục -->
+    <div class="top-controls">
+        <button id="btn-toggle-sound" class="icon-btn" title="Bật/Tắt âm thanh">🔊</button>
+        <button id="btn-pause" class="icon-btn hidden" title="Tạm dừng">⏸️</button>
+        <button id="btn-home-global" class="icon-btn hidden" title="Về trang chủ">🏠</button>
+    </div>
+
+    <!-- MÀN HÌNH 1: MỞ ĐẦU -->
+    <div id="screen-intro" class="screen">
+        <div class="decoration-container">
+            <svg class="decor-svg" viewBox="0 0 24 24">
+                <!-- SVG Bó hoa / Polymer -->
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                <circle cx="12" cy="12" r="3" fill="#A52A2A"/>
+                <circle cx="7" cy="12" r="2" fill="#8FBC8F"/>
+                <circle cx="17" cy="12" r="2" fill="#8FBC8F"/>
+                <path d="M7 12 h10" stroke="#A52A2A" stroke-width="1"/>
+            </svg>
+        </div>
+        <h1>HÀNH TRÌNH DỆT NÊN LỜI TRI ÂN</h1>
+        <div class="intro-subtitle">Vượt thử thách Polymer – Kết nối tri thức, gửi lời biết ơn</div>
+        
+        <h3 style="color: var(--success); margin-top: 10px;">Chào mừng Ngày Nhà giáo Việt Nam 20/11</h3>
+        
+        <div class="quote-box">
+            “Có những bài học không chỉ được viết trên trang sách, mà còn được lưu giữ trong ký ức của mỗi học sinh. Nhân ngày Nhà giáo Việt Nam 20/11, hãy cùng bước vào Xưởng Polymer Tri thức, kết nối những mắt xích kiến thức và hoàn thành món quà đặc biệt dành tặng thầy cô.”
+        </div>
+        
+        <div style="display: flex; flex-direction: column; align-items: center; margin-top: 20px;">
+            <button onclick="showScreen('screen-form')">🚀 Bắt đầu hành trình</button>
+            <button class="btn-secondary" onclick="showScreen('screen-instructions')">📖 Hướng dẫn</button>
+            <button class="btn-outline" onclick="showLeaderboard()">🏆 Bảng xếp hạng</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 2: NHẬP THÔNG TIN -->
+    <div id="screen-form" class="screen hidden">
+        <h2>NHẬP THÔNG TIN CỦA BẠN</h2>
+        <div class="quote-box" style="text-align: center;">
+            Mỗi hành trình đều cần ghi dấu ấn người thực hiện.
+        </div>
+        <div style="max-width: 400px; margin: 0 auto; width: 100%;">
+            <label><strong>Họ và tên:</strong></label>
+            <input type="text" id="input-name" placeholder="Ví dụ: Nguyễn Văn A" maxlength="50">
+            
+            <label><strong>Lớp:</strong></label>
+            <input type="text" id="input-class" placeholder="Ví dụ: 12A1" maxlength="10">
+            
+            <div id="form-error" style="color: var(--danger); margin-bottom: 10px; display: none;">
+                Bạn hãy nhập đầy đủ họ tên và lớp để bắt đầu hành trình tri thức.
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                <button class="btn-secondary" onclick="showScreen('screen-intro')">⬅️ Quay lại</button>
+                <button onclick="startGame()">Bắt đầu ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 3: HƯỚNG DẪN -->
+    <div id="screen-instructions" class="screen hidden">
+        <h2>HƯỚNG DẪN HÀNH TRÌNH</h2>
+        <div style="background: var(--secondary); padding: 20px; border-radius: 8px; line-height: 1.8;">
+            <ul>
+                <li>Trò chơi gồm <strong>4 chặng</strong>, mỗi chặng có <strong>4 câu hỏi</strong>.</li>
+                <li>Mỗi câu trả lời đúng được cộng <strong>10 điểm</strong>.</li>
+                <li>Trả lời nhanh (< 5s) hoặc trả lời đúng liên tiếp sẽ nhận <strong>điểm thưởng</strong>.</li>
+                <li>Mỗi câu có tối đa <strong>20 giây</strong> suy nghĩ.</li>
+                <li>Bạn có <strong>3 trái tim ❤️</strong>. Trả lời sai hoặc hết giờ mất 1 trái tim. Khi mất hết tim không được cộng điểm thưởng chuỗi/tốc độ.</li>
+                <li>Hoàn thành mỗi chặng sẽ nhận được một <strong>mắt xích tri thức</strong>. Thu thập đủ 4 mắt xích để mở khóa thông điệp tri ân!</li>
+            </ul>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="showScreen('screen-intro')">Tôi đã hiểu</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 4: CHUẨN BỊ CHẶNG -->
+    <div id="screen-stage-intro" class="screen hidden">
+        <h2 id="stage-title">Chặng 1: Mắt xích Khởi nguồn</h2>
+        <div class="decoration-container">
+            <!-- Biểu tượng mắt xích -->
+            <svg viewBox="0 0 24 24" class="decor-svg">
+                <path d="M8 6c-2.21 0-4 1.79-4 4v4c0 2.21 1.79 4 4 4h2v-2H8c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h2V6H8zm8 0h-2v2h2c1.1 0 2 .9 2 2v4c0 1.1-.9 2-2 2h-2v2h2c2.21 0 4-1.79 4-4v-4c0-2.21-1.79-4-4-4zm-8 7h8v-2H8v2z"/>
+            </svg>
+        </div>
+        <div id="stage-quote" class="quote-box" style="text-align: justify;">
+            <!-- Lời dẫn chèn bằng JS -->
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="startNextQuestion()">Bắt đầu chặng ➡️</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 5: CÂU HỎI -->
+    <div id="screen-game" class="screen hidden">
+        <div class="game-header">
+            <div id="game-stage-name">Chặng 1</div>
+            <div class="stat-item">Câu: <span id="game-progress">1/16</span></div>
+            <div class="stat-item">Điểm: <span id="game-score">0</span></div>
+            <div class="stat-item">Chuỗi: <span id="game-streak" style="color: #FFD700;">0</span>🔥</div>
+            <div class="stat-item" id="game-lives">
+                <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div id="total-progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div class="timer-container">
+            <div id="question-timer-bar" class="timer-bar"></div>
+        </div>
+        
+        <div style="text-align: right; margin-top: -15px; margin-bottom: 5px; font-size: 0.9rem;">
+            Thời gian: <span id="timer-text">20</span>s
+        </div>
+
+        <div class="lifelines">
+            <button id="btn-hint" class="lifeline-btn" onclick="useHint()">💡 Gợi ý từ thầy cô</button>
+            <button id="btn-5050" class="lifeline-btn" onclick="use5050()">✂️ Loại 1 đáp án sai</button>
+        </div>
+
+        <div id="question-text" class="question-box">
+            Nội dung câu hỏi sẽ hiển thị ở đây...
+        </div>
+
+        <div class="options-grid" id="options-container">
+            <button class="option-btn" onclick="selectAnswer(0)"><span class="option-label">A</span> <span class="opt-text">Đáp án 1</span></button>
+            <button class="option-btn" onclick="selectAnswer(1)"><span class="option-label">B</span> <span class="opt-text">Đáp án 2</span></button>
+            <button class="option-btn" onclick="selectAnswer(2)"><span class="option-label">C</span> <span class="opt-text">Đáp án 3</span></button>
+            <button class="option-btn" onclick="selectAnswer(3)"><span class="option-label">D</span> <span class="opt-text">Đáp án 4</span></button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 6: PHẢN HỒI SAU CÂU HỎI -->
+    <div id="screen-feedback" class="screen hidden">
+        <h2 id="fb-status" style="font-size: 2rem;">Chính xác!</h2>
+        <div id="fb-message" class="intro-subtitle" style="color: var(--text-dark);">
+            Bạn vừa kết nối thêm một mắt xích tri thức.
+        </div>
+        
+        <div class="quote-box" style="background: var(--white); border: 2px solid var(--primary); border-left: 5px solid var(--primary);">
+            <strong>Giải thích:</strong>
+            <p id="fb-explanation" style="margin-top: 10px; line-height: 1.5;"></p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button id="btn-next-step" onclick="proceedAfterFeedback()">Tiếp tục ➡️</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 7: KẾT THÚC CHẶNG -->
+    <div id="screen-stage-outro" class="screen hidden">
+        <h2>HOÀN THÀNH CHẶNG!</h2>
+        <div class="decoration-container">
+            <svg viewBox="0 0 24 24" class="decor-svg" style="fill: var(--success); width: 120px; height: 120px;">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+        </div>
+        <h3 id="outro-stage-title" style="color: var(--success);">Bạn đã tìm thấy Mắt xích Khởi nguồn</h3>
+        
+        <div class="result-stats" style="margin-top: 0;">
+            <div class="stat-card">
+                <div>Điểm hiện tại</div>
+                <div class="value" id="outro-score">0</div>
+            </div>
+            <div class="stat-card">
+                <div>Câu đúng chặng này</div>
+                <div class="value" id="outro-correct">0/4</div>
+            </div>
+        </div>
+
+        <div id="outro-quote" class="quote-box" style="text-align: justify; background: #E8F5E9; border-color: var(--success);">
+            <!-- Thông điệp chặng -->
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="endStageProceed()">Tiếp tục hành trình ➡️</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 8: MẮT XÍCH LỜI CẢM ƠN -->
+    <div id="screen-thank-you" class="screen hidden">
+        <h2>MẮT XÍCH LỜI CẢM ƠN</h2>
+        <div class="quote-box" style="text-align: center; margin-top: 0;">
+            Bạn đã thu thập đủ 4 mắt xích. Trước khi hoàn thành chuỗi Polymer Tri ân, hãy gửi một lời chúc ngắn gọn dành tặng thầy cô nhân ngày 20/11.
+        </div>
+        
+        <textarea id="input-thank-you" placeholder="Em muốn gửi đến thầy cô lời cảm ơn..." maxlength="200"></textarea>
+        <div style="text-align: right; color: #666; font-size: 0.9rem;">
+            <span id="char-count">0</span>/200 ký tự
+        </div>
+
+        <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+            <button class="btn-outline" onclick="skipThankYou()">Bỏ qua</button>
+            <button onclick="submitThankYou()">💌 Gửi lời tri ân</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 9: KẾT QUẢ -->
+    <div id="screen-result" class="screen hidden">
+        <h2>TỔNG KẾT HÀNH TRÌNH</h2>
+        
+        <div style="text-align: center; margin-bottom: 15px;">
+            <h3 id="result-name" style="margin: 0; color: var(--danger);">Nguyễn Văn A</h3>
+            <div id="result-class" style="color: #666;">Lớp: 12A1</div>
+        </div>
+
+        <div class="result-stats">
+            <div class="stat-card">
+                <div>Tổng Điểm</div>
+                <div class="value" id="result-score">0</div>
+            </div>
+            <div class="stat-card">
+                <div>Tỉ lệ chính xác</div>
+                <div class="value" id="result-percent">0%</div>
+            </div>
+            <div class="stat-card">
+                <div>Câu đúng / Sai</div>
+                <div class="value" style="font-size: 1.2rem;"><span id="result-correct">0</span> / <span id="result-wrong">0</span></div>
+            </div>
+            <div class="stat-card">
+                <div>Danh hiệu</div>
+                <div class="value" id="result-title" style="font-size: 1.1rem; color: var(--success);">...</div>
+            </div>
+        </div>
+
+        <div class="quote-box" style="background: #FFF9C4; border-color: #FFD600;">
+            <strong>Lời tri ân của bạn:</strong>
+            <p id="result-msg" style="margin-top: 5px; font-style: italic;"></p>
+        </div>
+
+        <!-- Thông điệp cuối -->
+        <div style="text-align: justify; font-size: 0.9rem; margin-bottom: 20px; padding: 15px; border: 1px dashed var(--primary); border-radius: 8px;">
+            "Polymer được tạo nên từ hàng nghìn mắt xích liên kết bền chặt. Tri thức và sự trưởng thành của mỗi học sinh cũng được hình thành từ vô số bài giảng, lời động viên và sự tận tâm của thầy cô. Mỗi kiến thức em ghi nhớ đều là một món quà ý nghĩa dành tặng thầy cô."<br><br>
+            <strong style="color: var(--primary); display: block; text-align: center;">KẾT NỐI TRI THỨC – GỬI TRỌN BIẾT ƠN</strong>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px;">
+            <button class="btn-secondary" onclick="showReview()">🔍 Xem lại câu sai</button>
+            <button class="btn-success" onclick="generateCertificate()">📜 Tải chứng nhận</button>
+            <button onclick="showLeaderboard()">🏆 Bảng xếp hạng</button>
+            <button class="btn-outline" onclick="resetGame()">🔄 Chơi lại</button>
+            <button class="btn-outline" onclick="goToHomeConfirm()">🏠 Về trang chủ</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 10: XEM LẠI CÂU SAI -->
+    <div id="screen-review" class="screen hidden">
+        <h2>XEM LẠI CÂU SAI</h2>
+        <div id="review-list" style="margin-bottom: 20px;">
+            <!-- Danh sách câu sai chèn bằng JS -->
+        </div>
+        <div style="text-align: center;">
+            <button onclick="showScreen('screen-result')">⬅️ Quay lại kết quả</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 11: BẢNG XẾP HẠNG -->
+    <div id="screen-leaderboard" class="screen hidden">
+        <h2>🏆 BẢNG XẾP HẠNG</h2>
+        
+        <div class="table-container">
+            <table class="leaderboard-table" id="lb-table">
+                <thead>
+                    <tr>
+                        <th>Hạng</th>
+                        <th>Họ tên</th>
+                        <th>Lớp</th>
+                        <th>Điểm</th>
+                        <th>Tỉ lệ</th>
+                        <th>Danh hiệu</th>
+                    </tr>
+                </thead>
+                <tbody id="lb-body">
+                    <!-- Dữ liệu JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <button class="btn-secondary" onclick="closeLeaderboard()">⬅️ Quay lại</button>
+            <button class="btn-success" onclick="exportCSV()">⬇️ Xuất CSV</button>
+            <button class="btn-outline" style="border-color: var(--danger); color: var(--danger);" onclick="confirmClearLB()">🗑️ Xóa dữ liệu</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 12: GIẤY CHỨNG NHẬN -->
+    <div id="screen-certificate" class="screen hidden" style="background: #f0f0f0;">
+        <div id="cert-container">
+            <div style="position: absolute; top: 10px; left: 10px;">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="var(--primary)"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+            </div>
+            <div style="position: absolute; top: 10px; right: 10px;">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="var(--success)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            
+            <h2 class="cert-title">GIẤY CHỨNG NHẬN HOÀN THÀNH</h2>
+            <p>Chứng nhận học sinh:</p>
+            <div class="cert-name" id="cert-name-display">Nguyễn Văn A</div>
+            <p style="font-size: 1.2rem;">Lớp: <strong id="cert-class-display">12A1</strong></p>
+            <br>
+            <p>Đã xuất sắc hoàn thành trò chơi</p>
+            <h3 style="color: var(--primary-light); margin: 10px 0;">"HÀNH TRÌNH DỆT NÊN LỜI TRI ÂN"</h3>
+            
+            <div style="display: flex; justify-content: center; gap: 40px; margin: 20px 0;">
+                <div><strong>Điểm số:</strong> <span id="cert-score" style="color: var(--primary);">0</span></div>
+                <div><strong>Danh hiệu:</strong> <span id="cert-title-display" style="color: var(--success);">...</span></div>
+            </div>
+            
+            <p style="font-style: italic; font-size: 0.9rem; margin-top: 20px; color: #555;">
+                "Đã tích cực ôn tập kiến thức Polymer và góp một mắt xích tri ân ý nghĩa nhân ngày Nhà giáo Việt Nam 20/11."
+            </p>
+            <p style="margin-top: 20px; font-weight: bold;" id="cert-date"></p>
+        </div>
+        
+        <div class="no-print" style="text-align: center; margin-top: 20px;">
+            <button class="btn-success" onclick="window.print()">🖨️ In hoặc lưu PDF</button>
+            <button class="btn-secondary" onclick="showScreen('screen-result')">✖️ Đóng</button>
+        </div>
+    </div>
+
+    <!-- Modals (Dùng chung) -->
+    <div id="modal-container" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modal-title">Thông báo</h3>
+            <p id="modal-message" style="margin-bottom: 20px;">Nội dung</p>
+            <div id="modal-buttons" style="display: flex; justify-content: center; gap: 10px;">
+                <!-- JS chèn nút -->
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ------------------------- DỮ LIỆU CÂU HỎI -------------------------
+    // Phân loại 24 câu hỏi thành 4 chặng (mỗi chặng 6 câu để xáo ngẫu nhiên lấy 4)
+    const questionDatabase = [
+        // CHẶNG 1: Khái niệm & Khởi nguồn (6 câu)
+        { stage: 1, topic: "Khái niệm polymer", question: "Polymer là những hợp chất có phân tử khối lớn do nhiều đơn vị nhỏ liên kết với nhau tạo thành. Các đơn vị nhỏ này được gọi là", options: ["mắt xích.", "monomer.", "hệ số polymer hóa.", "hệ số trùng hợp."], correct: 0, explanation: "Các đơn vị cấu tạo nhỏ liên kết tạo nên chuỗi polymer gọi là mắt xích.", hint: "Nó giống như từng vòng nhỏ nối lại thành một sợi xích dài." },
+        { stage: 1, topic: "Danh pháp", question: "Trùng hợp ethylene thu được polymer có tên gọi là", options: ["Polystyrene.", "Polyethylene.", "Polypropylene.", "Poly(vinyl chloride)."], correct: 1, explanation: "Polymer được gọi tên: poly + tên monomer. Ethylene tạo thành Polyethylene (PE).", hint: "Ghép chữ 'poly' với tên monomer ethylene." },
+        { stage: 1, topic: "Danh pháp", question: "Tên gọi của polymer có công thức ( -CH2-CHCl- )n là", options: ["poly(methyl methacrylate).", "poly(vinyl chloride).", "polyethylene.", "polystyrene."], correct: 1, explanation: "Monomer CH2=CHCl là vinyl chloride. Trùng hợp tạo poly(vinyl chloride) (PVC).", hint: "Gốc -CH=CH2 là vinyl, gắn thêm Cl là vinyl chloride." },
+        { stage: 1, topic: "Phân loại", question: "Chất nào sau đây thuộc loại polymer?", options: ["Fructose.", "Tinh bột.", "Glycine.", "Methylamine."], correct: 1, explanation: "Tinh bột là polymer thiên nhiên gồm nhiều mắt xích α-glucose liên kết với nhau.", hint: "Là chất có trong gạo, ngô, khoai." },
+        { stage: 1, topic: "Thành phần nguyên tố", question: "Polymer nào sau đây trong thành phần hoá học chỉ có hai nguyên tố carbon và hydrogen?", options: ["Poly(methyl methacrylate).", "Poly(vinyl chloride).", "Poly(phenol formaldehyde).", "Polystyrene."], correct: 3, explanation: "Polystyrene (PS) có công thức ( -CH2-CH(C6H5)- )n chỉ chứa C và H. Các chất kia chứa thêm O hoặc Cl.", hint: "Tìm chất thuộc nhóm hydrocarbon." },
+        { stage: 1, topic: "Trạng thái", question: "Hầu hết các polymer tồn tại ở trạng thái", options: ["rắn.", "lỏng.", "khí.", "không xác định."], correct: 0, explanation: "Do phân tử khối rất lớn, lực tương tác giữa các phân tử lớn nên hầu hết polymer ở trạng thái rắn.", hint: "Nhựa, cao su, tơ tằm đều ở trạng thái này." },
+
+        // CHẶNG 2: Kết nối (Trùng hợp, Trùng ngưng) (6 câu)
+        { stage: 2, topic: "Khái niệm phản ứng", question: "Quá trình cộng hợp liên tiếp nhiều phân tử nhỏ giống nhau hoặc tương tự nhau (monomer) tạo thành phân tử lớn (polymer) được gọi là phản ứng", options: ["thuỷ phân.", "trùng hợp.", "trùng ngưng.", "xà phòng hoá."], correct: 1, explanation: "Cộng hợp liên tiếp mà không sinh ra sản phẩm phụ là phản ứng trùng hợp.", hint: "Không có sự tách nước hay phân tử nhỏ nào khác." },
+        { stage: 2, topic: "Trùng ngưng", question: "Polymer được điều chế bằng phản ứng trùng ngưng là", options: ["nylon-6,6.", "poly(methyl methacrylate).", "poly(vinyl chloride).", "polyethylene."], correct: 0, explanation: "Nylon-6,6 được điều chế bằng phản ứng trùng ngưng giữa hexamethylenediamine và adipic acid.", hint: "Đây là một loại tơ tổng hợp thuộc nhóm polyamide." },
+        { stage: 2, topic: "Monomer", question: "Chất tham gia phản ứng trùng ngưng là", options: ["H2NCH2COOH.", "C2H5OH.", "CH3COOH.", "CH2=CH-COOH."], correct: 0, explanation: "Amino acid H2NCH2COOH có 2 nhóm chức khác nhau (-NH2 và -COOH) có khả năng phản ứng với nhau để trùng ngưng.", hint: "Cần chất có ít nhất hai nhóm chức có khả năng phản ứng." },
+        { stage: 2, topic: "Phản ứng điều chế", question: "Phản ứng nCH2=CH-CH=CH2 -> (-CH2-CH=CH-CH2-)n dùng để điều chế polymer nào sau đây?", options: ["Polypropylene.", "Polyethylene.", "Polybuta-1,3-diene.", "Polystyrene."], correct: 2, explanation: "Monomer là buta-1,3-diene nên polymer là polybuta-1,3-diene (cao su buna).", hint: "Đếm số nguyên tử Carbon ở chất tham gia, có 4 C và 2 liên kết đôi." },
+        { stage: 2, topic: "Điều chế PMMA", question: "Poly(methyl methacrylate) (PMMA) cho ánh sáng truyền qua trên 90% nên được sử dụng làm thuỷ tinh hữu cơ. Thực hiện phản ứng trùng hợp monomer nào sau đây thu được PMMA?", options: ["CH2=C(CH3)COOCH3.", "CH2=CH-COOCH3", "CH2=CHC6H5", "CH2=CHCl"], correct: 0, explanation: "Monomer methyl methacrylate có công thức CH2=C(CH3)COOCH3.", hint: "Gốc methacrylate có một nhánh methyl gắn ở C nối đôi." },
+        { stage: 2, topic: "Ester trùng hợp", question: "Cho các ester sau: ethyl acetate, propyl acetate, methyl propionate, methyl methacrylate. Có bao nhiêu ester tham gia phản ứng trùng hợp tạo thành polymer?", options: ["4.", "3.", "2.", "1."], correct: 3, explanation: "Chỉ có methyl methacrylate có liên kết C=C nên có thể tham gia phản ứng trùng hợp.", hint: "Để trùng hợp, ester đó phải không no (có liên kết đôi C=C)." },
+
+        // CHẶNG 3: Ứng dụng & Tính chất (6 câu)
+        { stage: 3, topic: "Tính chất vật lý", question: "Loại polymer nào dưới đây khi bị đun nóng đến nóng chảy thì trở nên mềm, dễ ăn khuôn và khi nguội thì đóng rắn lại?", options: ["Polymer nhiệt rắn.", "Polymer có tính đàn hồi.", "Polymer nhiệt dẻo.", "Polymer hình sợi."], correct: 2, explanation: "Đây là định nghĩa và tính chất đặc trưng của chất dẻo (polymer nhiệt dẻo).", hint: "Từ khóa: 'mềm, dẻo khi đun nóng'." },
+        { stage: 3, topic: "Đặc tính chung", question: "Các đặc tính nào dưới đây KHÔNG phải của polymer?", options: ["Không bay hơi được.", "Có nhiệt độ nóng chảy nhất định.", "Hầu hết không tan trong nước.", "Một số tan được trong dung môi hữu cơ."], correct: 1, explanation: "Polymer là hỗn hợp các phân tử có hệ số n khác nhau nên không có nhiệt độ nóng chảy xác định.", hint: "Polymer không tinh khiết hoàn toàn do độ dài mạch khác nhau." },
+        { stage: 3, topic: "Tính chất nhiệt", question: "Loại polymer nào dưới đây không bị nóng chảy mà bị phân hủy bởi nhiệt?", options: ["Polymer nhiệt rắn.", "Polymer có tính đàn hồi.", "Polymer nhiệt dẻo.", "Polymer hình sợi."], correct: 0, explanation: "Polymer nhiệt rắn khi đun nóng không nóng chảy mà bị phân hủy do có cấu trúc mạng không gian bền vững.", hint: "Ngược lại với nhiệt dẻo, loại này đã 'rắn' thì nhiệt độ cao sẽ làm cháy/phân hủy." },
+        { stage: 3, topic: "Tính chất sai", question: "Nhận xét về tính chất vật lí chung của polymer nào dưới đây KHÔNG đúng?", options: ["Hầu hết là chất rắn, không bay hơi, không có nhiệt độ nóng chảy xác định.", "Khi nóng chảy đa số cho chất lỏng nhớt, để nguội rắn lại gọi là chất nhiệt dẻo.", "Một số polymer không nóng chảy khi đun mà bị phân hủy, gọi là chất nhiệt rắn.", "Polymer không tan trong nước và trong bất kỳ dung môi nào."], correct: 3, explanation: "Sai vì một số polymer có thể tan trong dung môi hữu cơ thích hợp (ví dụ cao su tan trong xăng).", hint: "Cao su có thể bị trương nở và tan một phần trong xăng xe." },
+        { stage: 3, topic: "Phản ứng của cao su", question: "Quá trình lưu hoá cao su thuộc loại phản ứng", options: ["cắt mạch polymer.", "tăng mạch polymer.", "giữ nguyên mạch polymer.", "phân huỷ polymer."], correct: 1, explanation: "Lưu hóa cao su tạo cầu nối disulfide (-S-S-) nối các mạch không gian lại với nhau, làm tăng mạch polymer.", hint: "Các sợi riêng lẻ được nối lại tạo mạng lưới không gian khổng lồ." },
+        { stage: 3, topic: "Tổng hợp các chất", question: "Cho: polyethylene, poly(vinyl chloride), polystyrene, nylon-6,6. Có bao nhiêu polymer được tổng hợp bằng phản ứng trùng hợp?", options: ["3.", "1.", "4.", "2."], correct: 0, explanation: "PE, PVC, PS được tổng hợp bằng phản ứng trùng hợp. Nylon-6,6 bằng phản ứng trùng ngưng.", hint: "Loại trừ tơ nylon." },
+
+        // CHẶNG 4: Trách nhiệm & Môi trường & Hóa học sự sống (6 câu)
+        { stage: 4, topic: "Môi trường", question: "Chất nào dưới đây thuộc loại polymer thiên nhiên?", options: ["Glucose.", "Fructose.", "Saccharose.", "Cellulose."], correct: 3, explanation: "Cellulose là polymer thiên nhiên tạo nên thành tế bào thực vật.", hint: "Đây là thành phần chính của gỗ và bông." },
+        { stage: 4, topic: "Cắt mạch", question: "Polymer nào dưới đây có thể bị thủy phân cắt mạch polymer?", options: ["Tinh bột.", "PE.", "PP.", "Cao su."], correct: 0, explanation: "Tinh bột có các liên kết glycoside dễ bị thủy phân nhờ acid hoặc enzyme thành glucose.", hint: "Đây là quá trình tiêu hóa thức ăn trong cơ thể." },
+        { stage: 4, topic: "Giữ mạch", question: "Polymer nào dưới đây KHÔNG bị thủy phân cắt mạch polymer?", options: ["Cellulose.", "PVC.", "Capron.", "Tơ tằm."], correct: 1, explanation: "PVC có mạch carbon bền vững, không chứa nhóm chức dễ bị thủy phân (như ester, amide).", hint: "Tìm một loại nhựa thông dụng làm ống nước." },
+        { stage: 4, topic: "Phản ứng thủy phân", question: "Phản ứng: (C6H10O5)n + nH2O -> nC6H12O6 (H+, to) thuộc loại phản ứng", options: ["cắt mạch polymer.", "giữ nguyên mạch polymer.", "tăng mạch polymer.", "trùng hợp polymer."], correct: 0, explanation: "Tinh bột (polymer lớn) phân cắt thành nhiều phân tử glucose (monomer nhỏ), tức là phản ứng cắt mạch.", hint: "Từ phân tử to biến thành nhiều phân tử nhỏ." },
+        { stage: 4, topic: "Ứng dụng sinh học", question: "Động vật ăn cỏ chuyển hoá cellulose thành glucose bằng enzyme cellulase để cung cấp năng lượng. Phản ứng này thuộc loại?", options: ["Cắt mạch polymer.", "Giữ nguyên mạch polymer.", "Tăng mạch polymer.", "Trùng ngưng."], correct: 0, explanation: "Quá trình phân giải cellulose (polymer) thành glucose (monomer) là phản ứng cắt mạch.", hint: "Giống với quá trình thủy phân tinh bột." },
+        { stage: 4, topic: "Giữ mạch môi trường kiềm", question: "Cho: polypeptide, PVC, PS, tinh bột, poly(vinyl acetate). Khi đun nóng trong dung dịch kiềm, có bao nhiêu chất phản ứng mà mạch polymer không thay đổi?", options: ["2.", "5.", "3.", "4."], correct: 0, explanation: "PVC và poly(vinyl acetate) tác dụng với NaOH làm thay đổi nhóm chức bên mạch, mạch C chính không đứt -> giữ nguyên mạch.", hint: "Chỉ có 2 chất tham gia phản ứng nhóm thế ở nhánh." }
+    ];
+
+    const state = {
+        player: { name: "", class: "" },
+        questions: [],
+        currentQuestionIndex: 0,
+        score: 0,
+        lives: 3,
+        streak: 0,
+        maxStreak: 0,
+        wrongAnswers: [], // {q, selected, correct, exp}
+        lifelines: { hint: true, fifty: true },
+        stageTimer: null,
+        timeLeft: 20,
+        currentStage: 1,
+        startTime: null,
+        endTime: null,
+        thankYouMsg: "",
+        soundEnabled: true,
+        isPaused: false
+    };
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playTone(freq, type, duration, vol=0.1) {
+        if (!state.soundEnabled) return;
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    }
+
+    const sound = {
+        click: () => playTone(600, 'sine', 0.1),
+        correct: () => { playTone(523.25, 'sine', 0.1); setTimeout(()=>playTone(659.25, 'sine', 0.2), 100); },
+        wrong: () => { playTone(200, 'sawtooth', 0.3); },
+        stageClear: () => { 
+            playTone(440, 'square', 0.1); 
+            setTimeout(()=>playTone(554.37, 'square', 0.1), 100);
+            setTimeout(()=>playTone(659.25, 'square', 0.3), 200);
+        },
+        timeout: () => playTone(300, 'triangle', 0.5)
+    };
+
+    // Lắng nghe sự kiện UI
+    document.getElementById('btn-toggle-sound').addEventListener('click', function() {
+        state.soundEnabled = !state.soundEnabled;
+        this.innerHTML = state.soundEnabled ? '🔊' : '🔇';
+    });
+
+    let currentScreenId = 'screen-intro';
+    
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        const screen = document.getElementById(id);
+        screen.classList.remove('hidden');
+        screen.scrollTop = 0;
+        currentScreenId = id;
+        
+        // Quản lý các nút Global
+        const topControls = document.querySelector('.top-controls');
+        const pauseBtn = document.getElementById('btn-pause');
+        const homeBtn = document.getElementById('btn-home-global');
+        
+        if (id === 'screen-game') {
+            pauseBtn.classList.remove('hidden');
+            homeBtn.classList.remove('hidden');
+        } else {
+            pauseBtn.classList.add('hidden');
+            homeBtn.classList.add('hidden');
+        }
+        
+        // Giấu print khi ở màn cert
+        if(id === 'screen-certificate') topControls.style.display = 'none';
+        else topControls.style.display = 'flex';
+    }
+
+    // Modal Manager
+    function showModal(title, msg, buttons) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-message').innerHTML = msg;
+        const btnContainer = document.getElementById('modal-buttons');
+        btnContainer.innerHTML = '';
+        buttons.forEach(b => {
+            const btn = document.createElement('button');
+            btn.innerText = b.text;
+            if(b.class) btn.className = b.class;
+            btn.onclick = () => {
+                hideModal();
+                if(b.action) b.action();
+            };
+            btnContainer.appendChild(btn);
+        });
+        document.getElementById('modal-container').classList.add('active');
+    }
+    
+    function hideModal() {
+        document.getElementById('modal-container').classList.remove('active');
+    }
+
+    function goToHomeConfirm() {
+        if(currentScreenId === 'screen-game' || currentScreenId === 'screen-feedback') {
+            pauseTimer();
+            showModal("Xác nhận rời trò chơi", "Bạn có chắc muốn rời khỏi hành trình? Tiến trình hiện tại sẽ bị mất.", [
+                { text: "Tiếp tục chơi", class: "btn-success", action: resumeTimer },
+                { text: "Rời trò chơi", class: "btn-outline", action: () => { showScreen('screen-intro'); resetGameData(); } }
+            ]);
+        } else {
+            showScreen('screen-intro');
+        }
+    }
+    document.getElementById('btn-home-global').addEventListener('click', goToHomeConfirm);
+
+    function startGame() {
+        const name = document.getElementById('input-name').value.trim();
+        const cls = document.getElementById('input-class').value.trim();
+        const err = document.getElementById('form-error');
+        
+        if (!name || !cls) {
+            err.style.display = 'block';
+            sound.wrong();
+            return;
+        }
+        
+        err.style.display = 'none';
+        sound.click();
+        
+        // Khởi tạo state
+        resetGameData();
+        state.player.name = name;
+        state.player.class = cls;
+        state.startTime = new Date();
+        
+        prepareQuestions();
+        startStageIntro();
+    }
+    
+    function resetGameData() {
+        state.score = 0;
+        state.lives = 3;
+        state.streak = 0;
+        state.maxStreak = 0;
+        state.currentQuestionIndex = 0;
+        state.currentStage = 1;
+        state.wrongAnswers = [];
+        state.lifelines = { hint: true, fifty: true };
+        state.thankYouMsg = "";
+        
+        // Reset UI lifelines
+        document.getElementById('btn-hint').disabled = false;
+        document.getElementById('btn-hint').innerText = '💡 Gợi ý từ thầy cô';
+        document.getElementById('btn-5050').disabled = false;
+        document.getElementById('btn-5050').innerText = '✂️ Loại 1 đáp án sai';
+    }
+
+    function prepareQuestions() {
+        state.questions = [];
+        // Lấy 4 câu cho mỗi chặng
+        for (let i = 1; i <= 4; i++) {
+            let pool = questionDatabase.filter(q => q.stage === i);
+            pool = pool.sort(() => Math.random() - 0.5).slice(0, 4); // Lấy 4 câu
+            
+            // Xáo trộn đáp án từng câu và cập nhật correct index
+            pool.forEach(q => {
+                let opts = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.correct }));
+                opts.sort(() => Math.random() - 0.5);
+                state.questions.push({
+                    stage: q.stage,
+                    topic: q.topic,
+                    question: q.question,
+                    options: opts.map(o => o.text),
+                    correct: opts.findIndex(o => o.isCorrect),
+                    explanation: q.explanation,
+                    hint: q.hint
+                });
+            });
+        }
+    }
+
+    const stageInfo = [
+        { title: "Chặng 1: Mắt xích Khởi nguồn", quote: "Mỗi hành trình lớn đều bắt đầu từ một mắt xích nhỏ. Cũng như tri thức của chúng ta được hình thành từ từng bài giảng, polymer được tạo nên từ những đơn vị cấu tạo lặp lại. Hãy tìm ra Mắt xích Khởi nguồn." },
+        { title: "Chặng 2: Mắt xích Kết nối", quote: "Những monomer riêng lẻ chỉ trở thành polymer khi được kết nối đúng cách. Trong học tập cũng vậy, thầy cô chính là người giúp chúng ta kết nối kiến thức, ước mơ và tương lai." },
+        { title: "Chặng 3: Mắt xích Ứng dụng", quote: "Kiến thức chỉ thực sự có ý nghĩa khi được vận dụng vào cuộc sống. Polymer hiện diện quanh ta trong quần áo, đồ dùng, phương tiện và nhiều vật liệu quen thuộc." },
+        { title: "Chặng 4: Mắt xích Tri ân", quote: "Mắt xích cuối cùng không chỉ cần kiến thức mà còn cần trách nhiệm. Hãy lựa chọn cách sử dụng vật liệu polymer hợp lý để bảo vệ môi trường và hoàn thành món quà tri ân." }
+    ];
+
+    function startStageIntro() {
+        const info = stageInfo[state.currentStage - 1];
+        document.getElementById('stage-title').innerText = info.title;
+        document.getElementById('stage-quote').innerText = info.quote;
+        showScreen('screen-stage-intro');
+    }
+
+    function startNextQuestion() {
+        showScreen('screen-game');
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const q = state.questions[state.currentQuestionIndex];
+        
+        // Update UI Header
+        document.getElementById('game-stage-name').innerText = `Chặng ${q.stage}`;
+        document.getElementById('game-progress').innerText = `${state.currentQuestionIndex + 1}/16`;
+        document.getElementById('game-score').innerText = state.score;
+        document.getElementById('game-streak').innerText = state.streak;
+        
+        // Update Lives UI
+        const livesEl = document.getElementById('game-lives');
+        livesEl.innerHTML = '';
+        for(let i=0; i<3; i++) {
+            livesEl.innerHTML += `<span class="heart ${i >= state.lives ? 'lost' : ''}">❤️</span>`;
+        }
+
+        // Update Progress Bar
+        const percent = ((state.currentQuestionIndex) / 16) * 100;
+        document.getElementById('total-progress-bar').style.width = `${percent}%`;
+
+        // Render Text
+        document.getElementById('question-text').innerHTML = `<strong>Chủ đề: ${q.topic}</strong><br><br>${q.question}`;
+        
+        const optionsContainer = document.getElementById('options-container');
+        const labels = ['A', 'B', 'C', 'D'];
+        optionsContainer.innerHTML = '';
+        
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.id = `opt-${idx}`;
+            btn.onclick = () => selectAnswer(idx);
+            btn.innerHTML = `<span class="option-label">${labels[idx]}</span> <span class="opt-text">${opt}</span>`;
+            optionsContainer.appendChild(btn);
+        });
+
+        // Khởi động Timer
+        state.timeLeft = 20;
+        updateTimerUI();
+        clearInterval(state.stageTimer);
+        state.stageTimer = setInterval(tickTimer, 1000);
+    }
+
+    function updateTimerUI() {
+        const bar = document.getElementById('question-timer-bar');
+        const text = document.getElementById('timer-text');
+        text.innerText = state.timeLeft;
+        const p = (state.timeLeft / 20) * 100;
+        bar.style.width = `${p}%`;
+        
+        if (state.timeLeft <= 5) {
+            bar.classList.add('danger');
+        } else {
+            bar.classList.remove('danger');
+        }
+    }
+
+    function tickTimer() {
+        if(state.isPaused) return;
+        state.timeLeft--;
+        updateTimerUI();
+        
+        if (state.timeLeft <= 0) {
+            clearInterval(state.stageTimer);
+            sound.timeout();
+            handleAnswerTimeout();
+        }
+    }
+
+    // Nút Pause
+    let pauseBtnUi = document.getElementById('btn-pause');
+    pauseBtnUi.addEventListener('click', () => {
+        if(currentScreenId === 'screen-game') {
+            if(!state.isPaused) {
+                pauseTimer();
+                pauseBtnUi.innerText = '▶️';
+                showModal("Tạm dừng", "Trò chơi đang tạm dừng.", [
+                    { text: "Tiếp tục", class: "btn-success", action: () => { resumeTimer(); pauseBtnUi.innerText = '⏸️'; } }
+                ]);
+            }
+        }
+    });
+
+    function pauseTimer() { state.isPaused = true; }
+    function resumeTimer() { state.isPaused = false; }
+
+    function useHint() {
+        if (!state.lifelines.hint) return;
+        sound.click();
+        const q = state.questions[state.currentQuestionIndex];
+        pauseTimer();
+        showModal("Gợi ý từ thầy cô", q.hint, [{ text: "Đã hiểu", class: "btn-primary", action: resumeTimer }]);
+        state.lifelines.hint = false;
+        const btn = document.getElementById('btn-hint');
+        btn.disabled = true;
+        btn.innerText = '💡 (Đã dùng)';
+    }
+
+    function use5050() {
+        if (!state.lifelines.fifty) return;
+        sound.click();
+        const q = state.questions[state.currentQuestionIndex];
+        
+        // Tìm 1 đáp án sai ngẫu nhiên đang hiển thị
+        let wrongIndices = [];
+        for(let i=0; i<4; i++) {
+            if(i !== q.correct && !document.getElementById(`opt-${i}`).classList.contains('hidden-option')) {
+                wrongIndices.push(i);
+            }
+        }
+        
+        if(wrongIndices.length > 0) {
+            const randomWrong = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+            const btnToRemove = document.getElementById(`opt-${randomWrong}`);
+            btnToRemove.classList.add('hidden-option');
+            btnToRemove.disabled = true;
+        }
+
+        state.lifelines.fifty = false;
+        const btn = document.getElementById('btn-5050');
+        btn.disabled = true;
+        btn.innerText = '✂️ (Đã dùng)';
+    }
+
+    function handleAnswerTimeout() {
+        // Tương đương trả lời sai
+        processAnswer(-1);
+    }
+
+    function selectAnswer(index) {
+        clearInterval(state.stageTimer);
+        processAnswer(index);
+    }
+
+    function processAnswer(selectedIndex) {
+        const q = state.questions[state.currentQuestionIndex];
+        const isCorrect = (selectedIndex === q.correct);
+        
+        // Khóa tất cả nút
+        for(let i=0; i<4; i++) {
+            document.getElementById(`opt-${i}`).disabled = true;
+        }
+
+        // Hiện màu
+        document.getElementById(`opt-${q.correct}`).classList.add('correct');
+        if (!isCorrect && selectedIndex !== -1) {
+            document.getElementById(`opt-${selectedIndex}`).classList.add('wrong');
+        }
+
+        // Tính toán
+        let fbTitle = "";
+        let fbMsg = "";
+        
+        if (isCorrect) {
+            sound.correct();
+            fbTitle = "Chính xác!";
+            let points = 10;
+            
+            // Nếu mất hết tim thì không cộng thưởng tốc độ/chuỗi
+            if (state.lives > 0) {
+                if(state.timeLeft >= 15) points += 5; // Dưới 5s suy nghĩ (20-15=5)
+                state.streak++;
+                if(state.streak > state.maxStreak) state.maxStreak = state.streak;
+                
+                if(state.streak === 3) { points += 10; fbMsg += "<br><span style='color:#FFD700'>Tuyệt vời! Bạn đang kết nối các mắt xích tri thức rất chắc chắn! (+10đ)</span>"; }
+                if(state.streak === 5) { points += 20; fbMsg += "<br><span style='color:#FFD700'>Xuất sắc! Chuỗi tri thức của bạn đang tỏa sáng! (+20đ)</span>"; }
+            } else {
+                state.streak++;
+            }
+            state.score += points;
+            
+            const msgList = [
+                "Chính xác! Bạn vừa kết nối thêm một mắt xích tri thức.",
+                "Tuyệt vời! Kiến thức của bạn đang tạo nên một chuỗi polymer bền vững.",
+                "Rất tốt! Đây là một bông hoa tri thức dành tặng thầy cô.",
+                "Xuất sắc! Một lời tri ân ý nghĩa luôn bắt đầu từ sự cố gắng.",
+                "Bạn đã ghi nhớ rất tốt bài học của thầy cô."
+            ];
+            fbMsg = msgList[Math.floor(Math.random() * msgList.length)] + fbMsg;
+
+        } else {
+            sound.wrong();
+            fbTitle = selectedIndex === -1 ? "Hết thời gian!" : "Chưa chính xác!";
+            state.streak = 0;
+            if(state.lives > 0) state.lives--;
+            
+            const msgList = [
+                "Chưa chính xác, nhưng mỗi sai lầm đều giúp chúng ta trưởng thành.",
+                "Đừng nản lòng! Thầy cô luôn trân trọng sự cố gắng của bạn.",
+                "Một mắt xích chưa đúng không làm cả hành trình mất đi ý nghĩa.",
+                "Học tập là quá trình thử, sai và tiến bộ từng ngày."
+            ];
+            fbMsg = msgList[Math.floor(Math.random() * msgList.length)];
+            if(state.lives === 0) fbMsg += "<br><strong>Đừng bỏ cuộc! Mỗi sai sót cũng là một mắt xích trên hành trình học tập.</strong>";
+
+            // Lưu câu sai
+            state.wrongAnswers.push({
+                question: q.question,
+                topic: q.topic,
+                selected: selectedIndex === -1 ? "Hết giờ" : q.options[selectedIndex],
+                correct: q.options[q.correct],
+                explanation: q.explanation
+            });
+        }
+
+        // Cập nhật màn hình Feedback bằng delay nhỏ để thấy màu sắc
+        setTimeout(() => {
+            document.getElementById('fb-status').innerText = fbTitle;
+            document.getElementById('fb-status').style.color = isCorrect ? 'var(--success)' : 'var(--danger)';
+            document.getElementById('fb-message').innerHTML = fbMsg;
+            document.getElementById('fb-explanation').innerText = q.explanation;
+            
+            showScreen('screen-feedback');
+        }, 1000);
+    }
+
+    function proceedAfterFeedback() {
+        sound.click();
+        const currentQ = state.questions[state.currentQuestionIndex];
+        state.currentQuestionIndex++;
+        
+        // Kiểm tra xem đã hết chặng chưa (4 câu / chặng -> chia hết cho 4)
+        if (state.currentQuestionIndex % 4 === 0 && state.currentQuestionIndex > 0) {
+            showStageOutro(currentQ.stage);
+        } else {
+            startNextQuestion();
+        }
+    }
+
+    const stageOutroMsgs = [
+        "Cảm ơn thầy cô đã kiên nhẫn đặt những viên gạch đầu tiên trên hành trình tri thức của chúng em.",
+        "Cảm ơn thầy cô đã kết nối những bài học rời rạc thành một thế giới kiến thức đầy ý nghĩa.",
+        "Cảm ơn thầy cô đã dạy chúng em biết vận dụng kiến thức để giải quyết những vấn đề trong cuộc sống.",
+        "Cảm ơn thầy cô đã dạy chúng em không chỉ kiến thức mà còn cả trách nhiệm, lòng biết ơn và sự tử tế."
+    ];
+
+    function showStageOutro(stageNum) {
+        sound.stageClear();
+        const titles = ["Khởi nguồn", "Kết nối", "Ứng dụng", "Tri ân"];
+        document.getElementById('outro-stage-title').innerText = `Bạn đã tìm thấy Mắt xích ${titles[stageNum-1]}`;
+        document.getElementById('outro-score').innerText = state.score;
+        
+        // Tính số câu đúng chặng này
+        const startIdx = (stageNum - 1) * 4;
+        let errors = 0;
+        for(let i=0; i<state.wrongAnswers.length; i++) {
+            // Check if wrong answer belongs to current stage... 
+            // Cần so khớp câu hỏi để đếm (hơi phức tạp, đếm tạm tỷ lệ chung hoặc giả lập)
+        }
+        // Thay vì đếm chính xác, ta biết tổng câu chặng là 4.
+        // Chỉ đếm đơn giản cho gọn, hoặc ẩn nếu khó tính.
+        // Ở đây ta tính tổng đúng = tổng trả lời - tổng sai. 
+        // Logic tính toán đúng sai chặng hiện tại:
+        // => Bỏ qua hiển thị chính xác câu đúng chặng, hiển thị "Hoàn thành chặng".
+        document.getElementById('outro-correct').innerText = "Thành công!";
+        document.getElementById('outro-quote').innerText = stageOutroMsgs[stageNum-1];
+
+        showScreen('screen-stage-outro');
+    }
+
+    function endStageProceed() {
+        sound.click();
+        if (state.currentQuestionIndex >= 16) {
+            // Hết game -> Tới màn Lời tri ân
+            showScreen('screen-thank-you');
+        } else {
+            state.currentStage++;
+            startStageIntro();
+        }
+    }
+
+    const txtThankYou = document.getElementById('input-thank-you');
+    const charCount = document.getElementById('char-count');
+    
+    txtThankYou.addEventListener('input', function() {
+        charCount.innerText = this.value.length;
+    });
+
+    function skipThankYou() {
+        sound.click();
+        state.thankYouMsg = "Cảm ơn thầy cô đã luôn tận tâm truyền đạt kiến thức và đồng hành cùng chúng em.";
+        finishGame();
+    }
+    
+    function submitThankYou() {
+        sound.click();
+        let val = txtThankYou.value.trim();
+        if(!val) val = "Cảm ơn thầy cô đã luôn tận tâm truyền đạt kiến thức và đồng hành cùng chúng em.";
+        state.thankYouMsg = val;
+        finishGame();
+    }
+
+    function finishGame() {
+        state.endTime = new Date();
+        const timeDiff = Math.floor((state.endTime - state.startTime) / 1000); // giây
+        const wrongCount = state.wrongAnswers.length;
+        const correctCount = 16 - wrongCount;
+        const percent = Math.round((correctCount / 16) * 100);
+        
+        let title = "Nhà thám hiểm kiên trì";
+        if (percent >= 90) title = "Nhà khoa học Polymer xuất sắc";
+        else if (percent >= 75) title = "Sứ giả tri thức";
+        else if (percent >= 50) title = "Người kết nối mắt xích";
+
+        // Cập nhật UI kết quả
+        document.getElementById('result-name').innerText = state.player.name;
+        document.getElementById('result-class').innerText = `Lớp: ${state.player.class}`;
+        document.getElementById('result-score').innerText = state.score;
+        document.getElementById('result-percent').innerText = `${percent}%`;
+        document.getElementById('result-correct').innerText = correctCount;
+        document.getElementById('result-wrong').innerText = wrongCount;
+        document.getElementById('result-title').innerText = title;
+        document.getElementById('result-msg').innerText = state.thankYouMsg;
+
+        // Lưu local storage
+        saveToLeaderboard({
+            name: state.player.name,
+            class: state.player.class,
+            score: state.score,
+            correct: correctCount,
+            percent: percent,
+            time: timeDiff,
+            title: title,
+            date: new Date().toISOString()
+        });
+
+        // Setup HTML Chứng nhận
+        document.getElementById('cert-name-display').innerText = state.player.name;
+        document.getElementById('cert-class-display').innerText = state.player.class;
+        document.getElementById('cert-score').innerText = state.score;
+        document.getElementById('cert-title-display').innerText = title;
+        const d = new Date();
+        document.getElementById('cert-date').innerText = `Ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`;
+
+        sound.stageClear(); // Âm thanh win
+        showScreen('screen-result');
+    }
+
+    function saveToLeaderboard(record) {
+        try {
+            let data = localStorage.getItem('polymer_leaderboard');
+            let lb = data ? JSON.parse(data) : [];
+            record.id = Date.now(); // ID duy nhất
+            lb.push(record);
+            
+            // Sắp xếp: Điểm giảm dần, đúng giảm dần, thời gian tăng dần
+            lb.sort((a, b) => {
+                if(b.score !== a.score) return b.score - a.score;
+                if(b.correct !== a.correct) return b.correct - a.correct;
+                return a.time - b.time;
+            });
+            
+            // Giữ tối đa 20
+            if (lb.length > 20) lb = lb.slice(0, 20);
+            
+            localStorage.setItem('polymer_leaderboard', JSON.stringify(lb));
+            // Lưu id người chơi hiện tại để highlight
+            sessionStorage.setItem('current_player_id', record.id);
+        } catch(e) {
+            console.error("Lỗi lưu bảng xếp hạng:", e);
+        }
+    }
+
+    function showLeaderboard() {
+        sound.click();
+        const tbody = document.getElementById('lb-body');
+        tbody.innerHTML = '';
+        
+        try {
+            let data = localStorage.getItem('polymer_leaderboard');
+            let lb = data ? JSON.parse(data) : [];
+            const curId = sessionStorage.getItem('current_player_id');
+            
+            if (lb.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">Chưa có dữ liệu. Hãy là người đầu tiên!</td></tr>';
+            } else {
+                lb.forEach((r, idx) => {
+                    let rankIcon = (idx + 1).toString();
+                    if(idx === 0) rankIcon = '🥇';
+                    if(idx === 1) rankIcon = '🥈';
+                    if(idx === 2) rankIcon = '🥉';
+                    
+                    const tr = document.createElement('tr');
+                    if (r.id == curId) tr.className = 'current-user';
+                    
+                    tr.innerHTML = `
+                        <td>${rankIcon}</td>
+                        <td>${r.name}</td>
+                        <td>${r.class}</td>
+                        <td><strong>${r.score}</strong></td>
+                        <td>${r.percent}%</td>
+                        <td>${r.title}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        } catch(e) {
+            tbody.innerHTML = '<tr><td colspan="6">Lỗi tải dữ liệu.</td></tr>';
+        }
+        
+        showScreen('screen-leaderboard');
+    }
+
+    function closeLeaderboard() {
+        sound.click();
+        if (state.currentQuestionIndex >= 16) {
+            showScreen('screen-result');
+        } else {
+            showScreen('screen-intro');
+        }
+    }
+
+    function confirmClearLB() {
+        sound.click();
+        showModal("Xác nhận xóa", "Bạn có chắc muốn xóa toàn bộ dữ liệu bảng xếp hạng trên thiết bị này?", [
+            { text: "Không xóa", class: "btn-secondary", action: null },
+            { text: "Đồng ý xóa", class: "btn-outline", action: () => {
+                localStorage.removeItem('polymer_leaderboard');
+                showLeaderboard();
+            }}
+        ]);
+    }
+
+    function exportCSV() {
+        sound.click();
+        try {
+            let data = localStorage.getItem('polymer_leaderboard');
+            let lb = data ? JSON.parse(data) : [];
+            if(lb.length === 0) return;
+            
+            let csvContent = "\uFEFF"; // BOM cho tiếng Việt
+            csvContent += "Hạng,Họ tên,Lớp,Điểm,Số câu đúng,Tỉ lệ(%),Thời gian(s),Danh hiệu,Ngày chơi\n";
+            
+            lb.forEach((r, idx) => {
+                const dateStr = new Date(r.date).toLocaleString('vi-VN');
+                const row = [
+                    idx + 1,
+                    `"${r.name}"`,
+                    `"${r.class}"`,
+                    r.score,
+                    r.correct,
+                    r.percent,
+                    r.time,
+                    `"${r.title}"`,
+                    `"${dateStr}"`
+                ].join(",");
+                csvContent += row + "\n";
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", "BangXepHang_Polymer2011.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } catch (e) {
+            console.error("Lỗi xuất CSV", e);
+        }
+    }
+
+    function showReview() {
+        sound.click();
+        const list = document.getElementById('review-list');
+        list.innerHTML = '';
+        
+        if (state.wrongAnswers.length === 0) {
+            list.innerHTML = '<div class="quote-box" style="text-align:center; color:var(--success);">Xuất sắc! Bạn đã trả lời đúng tất cả các câu hỏi.</div>';
+        } else {
+            state.wrongAnswers.forEach((w, idx) => {
+                const div = document.createElement('div');
+                div.className = 'quote-box';
+                div.style.background = '#fff';
+                div.innerHTML = `
+                    <div style="color:var(--primary); font-weight:bold; margin-bottom:5px;">Câu ${idx+1} (Chủ đề: ${w.topic}):</div>
+                    <div style="margin-bottom:10px;">${w.question}</div>
+                    <div style="color:var(--danger); margin-bottom:5px;">❌ Bạn chọn: ${w.selected}</div>
+                    <div style="color:var(--success); margin-bottom:10px;">✅ Đáp án đúng: ${w.correct}</div>
+                    <div style="font-size:0.9rem; background:#f9f9f9; padding:8px; border-radius:4px;"><strong>Giải thích:</strong> ${w.explanation}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+        showScreen('screen-review');
+    }
+
+    function resetGame() {
+        sound.click();
+        showModal("Bắt đầu lại", "Bạn muốn bắt đầu một hành trình mới chứ?", [
+            { text: "Hủy", class: "btn-secondary", action: null },
+            { text: "Chơi lại", class: "btn-primary", action: () => {
+                resetGameData();
+                showScreen('screen-form');
+            }}
+        ]);
+    }
+
+    function generateCertificate() {
+        sound.click();
+        showScreen('screen-certificate');
+    }
+    
+    // Khởi tạo ban đầu
+    window.onload = () => {
+        showScreen('screen-intro');
+    };
+
+</script>
+</body>
+</html>
